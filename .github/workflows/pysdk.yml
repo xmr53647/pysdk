@@ -18,7 +18,7 @@ jobs:
         run: |
           conda install conda-pack -y
           conda create -n pysdk python=3.12 -y
-          conda run -n pysdk python -m pip install flask pyinstaller
+          conda run -n pysdk python -m pip install -r requirements.txt
           $condaBase = conda info --base
           & "$condaBase/Scripts/conda-pack.exe" -n pysdk -o myenv.zip
       - name: Create Release and upload assets
