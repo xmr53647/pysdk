@@ -16,7 +16,7 @@ jobs:
         uses: s-weigand/setup-conda@v1.2.4
       - name: Create env
         run: |
-          pip install conda-pack
+          conda install conda-pack
           conda create -n pysdk python=3.12 -y
           conda activate pysdk
           pip install flask pyinstaller
