@@ -1,0 +1,33 @@
+name: Build sdk
+
+on:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    name: Pack sdk
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup conda
+        uses: s-weigand/setup-conda@v1.2.4
+      - name: Create env
+        run: |
+          pip install conda-pack
+          conda create -n pysdk python=3.12 -y
+          conda activate pysdk
+          pip install flask pyinstaller
+          conda deactivate
+          conda pack -n pysdk -o myenv.zip
+      - name: Create Release and upload assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }}
+          files: |
+            myenv.zip
+
+          
